@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">Billion Dollar Icon</title>
+  <desc id="desc">Stylized stack of bills representing a billion dollars.</desc>
+  <rect width="120" height="120" rx="16" fill="#0b7285" />
+  <rect x="16" y="28" width="88" height="64" rx="10" fill="#74c0fc" />
+  <rect x="24" y="36" width="72" height="48" rx="6" fill="#d0ebff" />
+  <text x="60" y="68" text-anchor="middle" font-size="28" font-family="Arial, sans-serif" fill="#0b7285">$</text>
+</svg>
