@@ -34,7 +34,7 @@ Playwright commands automatically start the dev server when required.
 
 - The textarea is intentionally plain so you can copy, paste, or tweak the text just like a lightweight editor.
 - Drag the zoom slider toward the minimum to squeeze the entire block into the fixed viewport; you can keep typing while zoomed, though the cursor may feel a little floaty. Sliding back to the right snaps to 100% for normal editing.
-- The total counter updates in real time as you add or delete `$100,000` entries, showing the percentage of a billion dollars.
+- The total counter updates in real time as you add or delete `$100,000` entries, showing the percentage of the current milestone.
 - A subtle footer nods: "Inspired by Reckful."
 - The billion-dollar step still contains 10,000 lines, so pasting into heavyweight editors can take a moment.
 

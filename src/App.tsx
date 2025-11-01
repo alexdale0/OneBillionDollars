@@ -67,8 +67,9 @@ const App = () => {
   }, [note]);
 
   const totalValue = chunkOccurrences * BASE_CHUNK_VALUE;
-  const percentOfBillion = totalValue / BILLION;
-  const totalPercentLabel = `${(percentOfBillion * 100).toFixed(2)}%`;
+  const targetTotal = currentStep.totalValue || BILLION;
+  const percentOfTarget = targetTotal > 0 ? totalValue / targetTotal : 0;
+  const totalPercentLabel = `${(percentOfTarget * 100).toFixed(2)}%`;
 
   const handleZoomChange = (value: number) => {
     if (!Number.isFinite(value)) {
@@ -86,6 +87,10 @@ const App = () => {
   return (
     <div className="min-h-screen bg-[#f8f5e8] text-[#1f2933]">
       <div className="mx-auto flex min-h-screen w-full max-w-4xl flex-col gap-4 px-4 py-8">
+        <header className="flex flex-col gap-1">
+          <h1 className="text-2xl font-bold tracking-tight text-[#1f2933]">What $1 Billion Looks Like</h1>
+        </header>
+
         <div className="flex flex-wrap gap-2" role="toolbar" aria-label="Milestone selector">
           {STEPS.map((step, index) => {
             const isActive = index === stepIndex;
@@ -130,16 +135,13 @@ const App = () => {
           data-line-count={lineCount}
           data-zoom-scale={clampedZoom}
           data-total-value={totalValue.toString()}
-          data-total-percent={percentOfBillion.toString()}
+          data-total-percent={percentOfTarget.toString()}
         >
-          <span className="font-semibold">{currentStep.title}</span>
           <span>{currentStep.chunkCount.toLocaleString()} copies of $100,000</span>
-          <span>Lines: {lineCount.toLocaleString()}</span>
-          {isScaled && (
-            <span className="text-xs text-[#52606d]">Scale: {zoomPercent}% (scaled editing mode)</span>
-          )}
-          <span className="text-xs text-[#52606d]">
-            Total: {formatMoney(totalValue)} ({totalPercentLabel})
+          <span className="ml-auto flex items-center gap-2 rounded bg-[#1f2933] px-3 py-1 text-xs font-semibold text-[#fdfbf5] shadow-sm">
+            <span>Total</span>
+            <span>{formatMoney(totalValue)}</span>
+            <span className="text-[#e4d9c5]">({totalPercentLabel})</span>
           </span>
         </div>
 
@@ -167,7 +169,7 @@ const App = () => {
             data-chunk-count={currentStep.chunkCount}
             data-zoom-scale={clampedZoom}
             data-total-value={totalValue.toString()}
-            data-total-percent={percentOfBillion.toString()}
+            data-total-percent={percentOfTarget.toString()}
             aria-label={`Notepad showing ${currentStep.milestone}`}
           />
         </div>
